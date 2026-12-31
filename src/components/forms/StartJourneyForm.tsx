@@ -105,7 +105,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
             setMessage("");
             setErrors({});
           }}
-          className="mt-6 rounded-full bg-botanical px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:bg-forest"
+          className="mt-6 rounded-full bg-botanical px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-forest"
         >
           Send another message
         </button>
@@ -122,7 +122,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
       <div>
         <label
           htmlFor="journey-name"
-          className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+          className="block text-xs font-medium uppercase tracking-[0.14em] text-forest"
         >
           Name
         </label>
@@ -148,7 +148,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
         <div>
           <label
             htmlFor="journey-email"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+            className="block text-xs font-medium uppercase tracking-[0.14em] text-forest"
           >
             Email address
           </label>
@@ -178,7 +178,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
         <div>
           <label
             htmlFor="journey-phone"
-            className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+            className="block text-xs font-medium uppercase tracking-[0.14em] text-forest"
           >
             Phone number
           </label>
@@ -190,7 +190,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
                 : "focus-within:ring-botanical",
             )}
           >
-            <span className="select-none border-r border-forest/15 bg-sage-mist/70 px-4 py-3 text-sm font-semibold text-forest">
+            <span className="select-none border-r border-forest/15 bg-sage-mist/70 px-4 py-3 text-sm font-medium text-forest">
               +91
             </span>
             <input
@@ -213,7 +213,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
       </div>
 
       <div>
-        <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest">
+        <span className="block text-xs font-medium uppercase tracking-[0.14em] text-forest">
           What would you like support with?
         </span>
         <div className="mt-2.5 flex flex-wrap gap-2">
@@ -241,7 +241,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
       <div>
         <label
           htmlFor="journey-message"
-          className="block text-xs font-semibold uppercase tracking-[0.14em] text-forest"
+          className="block text-xs font-medium uppercase tracking-[0.14em] text-forest"
         >
           Your message
         </label>
@@ -270,7 +270,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
       <div className="pt-1">
         <button
           type="submit"
-          className="w-full rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-terracotta px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:bg-forest"
+          className="w-full rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-terracotta px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:bg-forest"
         >
           Submit
         </button>

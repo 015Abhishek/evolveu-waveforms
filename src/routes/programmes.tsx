@@ -33,7 +33,7 @@ function ProgrammesPage() {
         nextFillClassName="fill-cream"
       />
 
-      <section className="bg-cream py-16 sm:py-24">
+      <section className="bg-cream py-20 sm:py-28">
         <div className="mx-auto max-w-6xl space-y-8 px-[1.4cm]">
           <SquiggleMotif className="mx-auto" />
           {PROGRAMMES.map((prog, idx) => {
@@ -59,18 +59,18 @@ function ProgrammesPage() {
                     <div className="max-w-2xl space-y-3">
                       <span
                         className={cn(
-                          "inline-block rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em]",
+                          "inline-block rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em]",
                           isDark ? "bg-cream/15 text-pistachio" : "bg-cream text-botanical",
                         )}
                       >
                         {prog.duration}
                       </span>
-                      <h2 className="font-serif text-3xl font-medium tracking-wide sm:text-4xl">
+                      <h2 className="font-serif text-2xl font-light tracking-wide sm:text-3xl">
                         {prog.name}
                       </h2>
                       <p
                         className={cn(
-                          "font-serif text-xl italic",
+                          "font-hand text-2xl",
                           isDark ? "text-pistachio" : "text-botanical",
                         )}
                       >
@@ -90,7 +90,7 @@ function ProgrammesPage() {
                       <Link
                         to="/contact"
                         className={cn(
-                          "inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all",
+                          "inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] transition-all",
                           isDark
                             ? "bg-pistachio text-forest hover:bg-cream"
                             : "bg-botanical text-cream hover:bg-forest",
@@ -112,7 +112,7 @@ function ProgrammesPage() {
 
       <section className="bg-peach/65 px-[1.4cm] py-16 text-center">
         <div className="mx-auto max-w-2xl">
-          <h2 className="font-serif text-3xl font-medium text-forest sm:text-4xl">
+          <h2 className="font-serif text-2xl font-light text-forest sm:text-3xl">
             Not sure where to begin?
           </h2>
           <p className="mt-3 text-base leading-relaxed text-forest/80 sm:text-lg">
@@ -122,7 +122,7 @@ function ProgrammesPage() {
           <div className="mt-7">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-terracotta px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+              className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-terracotta px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
             >
               Start Your EVOLVEU Journey
               <ArrowRight className="h-4 w-4" />

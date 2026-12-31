@@ -94,7 +94,7 @@ function HomePage() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1600px] px-[1.4cm] text-center">
-            <h2 className="mx-auto max-w-4xl font-serif text-4xl font-medium leading-[1.06] text-forest sm:text-5xl lg:text-6xl">
+            <h2 className="mx-auto max-w-3xl font-serif text-3xl font-normal leading-[1.15] text-forest sm:text-4xl lg:text-[2.75rem]">
               Strong in body. At ease in mind. In charge of her health.
             </h2>
 
@@ -145,11 +145,11 @@ function HomePage() {
       </section>
 
       {/* BAND 3: ABOUT / CONNECTED APPROACH SPLIT (50/50) */}
-      <section id="connected-approach" className="relative bg-cream py-16 sm:py-24">
+      <section id="connected-approach" className="relative bg-cream py-20 sm:py-28">
         <div className="mx-auto grid w-full max-w-[1600px] items-center gap-12 px-[1.4cm] lg:grid-cols-2 lg:gap-16">
           <RevealOnScroll>
             <div className="space-y-6">
-              <h2 className="font-serif text-4xl font-medium leading-[1.08] text-forest sm:text-5xl lg:text-[3.5rem]">
+              <h2 className="font-serif text-3xl font-normal leading-[1.14] text-forest sm:text-4xl lg:text-[2.65rem]">
                 Your health is connected. Your care should be, too.
               </h2>
 
@@ -192,12 +192,12 @@ function HomePage() {
       </section>
 
       {/* BAND 4: FOUR PILLARS BAND + INVERTED SCALLOP EDGE */}
-      <section className="relative bg-sage pt-16 text-forest sm:pt-24">
-        <div className="mx-auto w-full max-w-[1600px] px-[1.4cm] pb-16">
+      <section className="relative bg-sage pt-20 text-forest sm:pt-28">
+        <div className="mx-auto w-full max-w-[1600px] px-[1.4cm] pb-20">
           <RevealOnScroll>
             <div className="mx-auto max-w-3xl text-center">
               <SquiggleMotif className="mx-auto mb-3" />
-              <h2 className="font-serif text-4xl font-medium text-forest sm:text-5xl">
+              <h2 className="font-serif text-3xl font-normal text-forest sm:text-4xl">
                 Four pillars. One connected approach.
               </h2>
             </div>
@@ -215,7 +215,7 @@ function HomePage() {
                       className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
                     />
                   </div>
-                  <h3 className="mt-5 font-serif text-2xl font-medium text-forest">
+                  <h3 className="mt-5 font-serif text-xl font-normal text-forest">
                     {pillar.title}
                   </h3>
                   <p className="mt-1 font-hand text-xl text-forest/80">{pillar.tagline}</p>
@@ -243,7 +243,7 @@ function HomePage() {
       </section>
 
       {/* BAND 5: CLIENT REVIEWS CAROUSEL + GIANT DISPLAY TITLE */}
-      <section className="relative overflow-hidden bg-cream pb-10 pt-14 sm:pt-20">
+      <section className="relative overflow-hidden bg-cream pb-14 pt-20 sm:pt-24">
         <div className="mx-auto w-full max-w-[1600px] px-[1.4cm]">
           {/* Top-Left Counter & Arrows */}
           <div className="flex items-center justify-between">

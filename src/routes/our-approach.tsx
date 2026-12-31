@@ -38,39 +38,30 @@ function OurApproachPage() {
 
       {/* Marquee Ticker Bar */}
       <div className="overflow-hidden bg-pistachio py-3.5 text-forest">
-        <div className="flex w-max animate-marquee whitespace-nowrap text-sm font-semibold uppercase tracking-[0.2em]">
+        <div className="flex w-max animate-marquee whitespace-nowrap text-sm font-medium uppercase tracking-[0.2em]">
           <span>{MARQUEE_TEXT.repeat(4)}</span>
           <span>{MARQUEE_TEXT.repeat(4)}</span>
         </div>
       </div>
 
-      <section className="relative overflow-hidden bg-cream py-16 sm:py-24">
+      <section className="relative overflow-hidden bg-cream py-20 sm:py-28">
         <div className="mx-auto max-w-5xl px-[1.4cm]">
-          <SquiggleMotif className="mx-auto mb-10" />
-          <div className="space-y-8">
+          <SquiggleMotif className="mx-auto mb-12" />
+          <div className="divide-y divide-forest/10 border-b border-t border-forest/10">
             {APPROACH_STEPS.map((step, idx) => (
               <RevealOnScroll key={step.number} delayMs={idx * 70}>
-                <div
-                  className={cn(
-                    "flex flex-col gap-6 rounded-[2.4rem] p-8 sm:flex-row sm:items-center sm:gap-10 sm:p-10",
-                    idx % 3 === 0
-                      ? "bg-sage-mist"
-                      : idx % 3 === 1
-                        ? "bg-pistachio/65"
-                        : "bg-peach/70",
-                  )}
-                >
+                <div className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:gap-10 sm:py-12">
                   <div
                     className={cn(
-                      "flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-cream shadow-sm",
+                      "flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-cream sm:h-20 sm:w-20",
                       idx % 2 === 1 ? "bg-terracotta" : "bg-botanical",
                     )}
                   >
-                    <span className="font-serif text-3xl font-medium">{step.number}</span>
+                    <span className="font-serif text-2xl font-light sm:text-3xl">{step.number}</span>
                   </div>
 
                   <div>
-                    <h2 className="font-serif text-3xl font-medium text-forest">{step.title}</h2>
+                    <h2 className="font-serif text-3xl font-light text-forest">{step.title}</h2>
                     <p className="mt-2.5 text-base leading-relaxed text-forest/80 sm:text-lg">
                       {step.description}
                     </p>
@@ -85,7 +76,7 @@ function OurApproachPage() {
       <ScallopTransition topFillClassName="fill-cream" bottomBgClassName="bg-sage-mist" />
 
       <section className="bg-sage-mist px-[1.4cm] py-16 text-center">
-        <h2 className="font-serif text-3xl font-medium text-forest sm:text-4xl">
+        <h2 className="font-serif text-2xl font-light text-forest sm:text-3xl">
           Ready to begin with a conversation?
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-base text-forest/80">
@@ -94,14 +85,14 @@ function OurApproachPage() {
         <div className="mt-7 flex flex-wrap justify-center gap-4">
           <Link
             to="/programmes"
-            className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+            className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
           >
             View Our Programmes
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center rounded-full border border-forest/25 bg-cream px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-pistachio"
+            className="inline-flex items-center rounded-full border border-forest/25 bg-cream px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest transition-colors hover:bg-pistachio"
           >
             Start Your EVOLVEU Journey
           </Link>

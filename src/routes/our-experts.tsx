@@ -46,7 +46,7 @@ function OurExpertsPage() {
               <RevealOnScroll key={discipline.title} delayMs={idx * 70}>
                 <div className="flex h-full flex-col items-center rounded-[2.2rem] bg-sage-mist p-7 text-center">
                   <SixPetalFlower className="h-12 w-12" />
-                  <h2 className="mt-4 font-serif text-2xl font-medium text-forest">
+                  <h2 className="mt-4 font-serif text-2xl font-light text-forest">
                     {discipline.title}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-forest/80">
@@ -67,10 +67,10 @@ function OurExpertsPage() {
           <RevealOnScroll>
             <div className="text-center">
               <SquiggleMotif className="mx-auto mb-3 text-botanical" />
-              <span className="inline-block rounded-full bg-terracotta px-5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-cream">
+              <span className="inline-block rounded-full bg-terracotta px-5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-cream">
                 Founders&apos; Story
               </span>
-              <h2 className="mt-3 font-serif text-4xl font-medium text-forest sm:text-5xl">
+              <h2 className="mt-3 font-serif text-2xl font-light text-forest sm:text-3xl">
                 Why we built EVOLVEU
               </h2>
               <WaveRule className="mx-auto mt-4" />
@@ -115,10 +115,10 @@ function OurExpertsPage() {
                     </div>
                   </div>
                   <div className="space-y-4 lg:col-span-7">
-                    <span className="inline-block rounded-r-full bg-botanical px-5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream">
+                    <span className="inline-block rounded-r-full bg-botanical px-5 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-cream">
                       {founder.role}
                     </span>
-                    <h3 className="font-serif text-3xl font-medium text-forest sm:text-4xl">
+                    <h3 className="font-serif text-2xl font-light text-forest sm:text-3xl">
                       {founder.name}
                     </h3>
                     <p className="font-serif text-xl italic text-botanical">
@@ -137,7 +137,7 @@ function OurExpertsPage() {
                 &ldquo;We didn&apos;t want to create another programme women would sign up for. We
                 wanted to create an approach that would help them show up for themselves.&rdquo;
               </p>
-              <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-botanical">
+              <p className="mt-4 text-sm font-medium uppercase tracking-[0.12em] text-botanical">
                 &mdash; Dt. Shweta Nagar &amp; Heena Dadlani, Founders, EVOLVEU
               </p>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-forest/75">
@@ -148,7 +148,7 @@ function OurExpertsPage() {
               <div className="mt-7">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+                  className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
                 >
                   Start Your EVOLVEU Journey
                   <ArrowRight className="h-4 w-4" />

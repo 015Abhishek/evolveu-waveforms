@@ -68,7 +68,7 @@ function WhyEvolveuPage() {
           <RevealOnScroll>
             <div className="space-y-5">
               <SquiggleMotif />
-              <h2 className="font-serif text-4xl font-medium leading-tight text-forest sm:text-5xl">
+              <h2 className="font-serif text-2xl font-light leading-tight text-forest sm:text-3xl">
                 The body does not work in compartments.
               </h2>
 
@@ -105,10 +105,10 @@ function WhyEvolveuPage() {
         <div className="mx-auto max-w-6xl px-[1.4cm]">
           <RevealOnScroll>
             <div className="text-center">
-              <span className="inline-block rounded-full bg-peach px-5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
+              <span className="inline-block rounded-full bg-peach px-5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-terracotta">
                 What sets us apart
               </span>
-              <h2 className="mt-3 font-serif text-4xl font-medium text-forest sm:text-5xl">
+              <h2 className="mt-3 font-serif text-2xl font-light text-forest sm:text-3xl">
                 The EVOLVEU difference
               </h2>
             </div>
@@ -121,14 +121,14 @@ function WhyEvolveuPage() {
                   <span
                     className={
                       idx % 2 === 1
-                        ? "inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-terracotta font-serif text-2xl font-medium text-cream"
-                        : "inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-botanical font-serif text-2xl font-medium text-cream"
+                        ? "inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-terracotta font-serif text-2xl font-light text-cream"
+                        : "inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-botanical font-serif text-2xl font-light text-cream"
                     }
                   >
                     0{idx + 1}
                   </span>
                   <div>
-                    <h3 className="font-serif text-2xl font-medium text-forest sm:text-3xl">
+                    <h3 className="font-serif text-2xl font-light text-forest sm:text-3xl">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-base leading-relaxed text-forest/80">
@@ -147,7 +147,7 @@ function WhyEvolveuPage() {
             <div className="mt-7">
               <Link
                 to="/areas-of-care"
-                className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+                className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
               >
                 Explore Areas of Care
                 <ArrowRight className="h-4 w-4" />

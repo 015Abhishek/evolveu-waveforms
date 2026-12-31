@@ -35,7 +35,7 @@ function ContactPage() {
           <RevealOnScroll>
             <div className="rounded-[2.6rem] bg-cream-warm/80 p-8 shadow-sm sm:p-12">
               <SquiggleMotif className="mb-3" />
-              <p className="font-serif text-2xl font-medium text-forest">
+              <p className="font-serif text-2xl font-normal text-forest">
                 Tell us a little about yourself and what you are looking for. We will help you
                 understand the next appropriate step.
               </p>

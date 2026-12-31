@@ -87,7 +87,7 @@ function AboutPage() {
           <RevealOnScroll delayMs={100}>
             <div className="space-y-5">
               <SquiggleMotif />
-              <h2 className="font-serif text-4xl font-medium leading-tight text-forest sm:text-5xl">
+              <h2 className="font-serif text-2xl font-light leading-tight text-forest sm:text-3xl">
                 A woman&apos;s health is a journey of continuous evolution.
               </h2>
 
@@ -110,10 +110,10 @@ function AboutPage() {
       <section className="relative bg-pistachio pt-16 text-forest sm:pt-24">
         <div className="mx-auto max-w-4xl px-[1.4cm] pb-16 text-center">
           <RevealOnScroll>
-            <span className="inline-block rounded-full bg-terracotta px-5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-cream">
+            <span className="inline-block rounded-full bg-terracotta px-5 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-cream">
               Our Perspective
             </span>
-            <h2 className="mt-4 font-serif text-4xl font-medium text-forest sm:text-5xl">
+            <h2 className="mt-4 font-serif text-2xl font-light text-forest sm:text-3xl">
               The woman behind the symptoms.
             </h2>
             <p className="mt-4 font-serif text-2xl italic text-forest/85">
@@ -144,10 +144,10 @@ function AboutPage() {
             {PILLARS_OF_PURPOSE.map((item, idx) => (
               <RevealOnScroll key={item.label} delayMs={idx * 80}>
                 <div className={cn("h-full rounded-[2.4rem] p-8 sm:p-10", item.tone)}>
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] opacity-80">
+                  <span className="text-xs font-medium uppercase tracking-[0.2em] opacity-80">
                     {item.label}
                   </span>
-                  <h3 className="mt-3 font-serif text-2xl font-medium italic leading-snug sm:text-3xl">
+                  <h3 className="mt-3 font-serif text-2xl font-light italic leading-snug sm:text-3xl">
                     &ldquo;{item.quote}&rdquo;
                   </h3>
                   <p className="mt-4 text-base leading-relaxed opacity-90">{item.body}</p>
@@ -159,7 +159,7 @@ function AboutPage() {
           <div className="mt-14 text-center">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+              className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-4 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
             >
               Start Your EVOLVEU Journey
               <ArrowRight className="h-4 w-4" />

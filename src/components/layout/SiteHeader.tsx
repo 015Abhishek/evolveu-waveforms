@@ -156,7 +156,7 @@ export function SiteHeader() {
           <Link
             to="/contact"
             className={cn(
-              "hidden rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-500 sm:inline-flex",
+              "hidden rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] transition-all duration-500 sm:inline-flex",
               scrolled
                 ? "bg-terracotta text-cream shadow-[0_12px_32px_-10px_rgba(26,91,99,0.3)] hover:bg-forest"
                 : "bg-cream text-forest shadow-sm hover:bg-pistachio",
@@ -201,7 +201,7 @@ export function SiteHeader() {
             })}
             <Link
               to="/contact"
-              className="mt-3 inline-flex items-center justify-center rounded-full bg-terracotta px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-colors hover:bg-forest"
+              className="mt-3 inline-flex items-center justify-center rounded-full bg-terracotta px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-forest"
             >
               Start Your EVOLVEU Journey
             </Link>

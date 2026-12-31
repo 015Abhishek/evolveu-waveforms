@@ -73,7 +73,7 @@ function AreasOfCarePage() {
                       <SixPetalFlower className="h-11 w-11" />
                       <span
                         className={cn(
-                          "rounded-r-full px-5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream",
+                          "rounded-r-full px-5 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-cream",
                           idx % 2 === 1 ? "bg-terracotta" : "bg-botanical",
                         )}
                       >
@@ -81,7 +81,7 @@ function AreasOfCarePage() {
                       </span>
                     </div>
 
-                    <h2 className="font-serif text-3xl font-medium text-forest sm:text-5xl">
+                    <h2 className="font-serif text-3xl font-light text-forest sm:text-5xl">
                       {pillar.title}
                     </h2>
 
@@ -92,7 +92,7 @@ function AreasOfCarePage() {
                     </p>
 
                     <div className="pt-2">
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-botanical">
+                      <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-botanical">
                         Our areas of focus
                       </h3>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -116,7 +116,7 @@ function AreasOfCarePage() {
         <ScallopTransition topFillClassName="fill-cream" bottomBgClassName="bg-pistachio" />
 
         <div className="bg-pistachio px-[1.4cm] py-16 text-center">
-          <h2 className="font-serif text-3xl font-medium text-forest sm:text-4xl">
+          <h2 className="font-serif text-2xl font-light text-forest sm:text-3xl">
             Not sure which areas of care you need?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base text-forest/80">
@@ -126,7 +126,7 @@ function AreasOfCarePage() {
           <div className="mt-7">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+              className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
             >
               Start Your EVOLVEU Journey
               <ArrowRight className="h-4 w-4" />

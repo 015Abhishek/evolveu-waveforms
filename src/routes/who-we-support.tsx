@@ -58,7 +58,7 @@ function WhoWeSupportPage() {
             <div className="space-y-5 lg:col-span-7">
               <RevealOnScroll>
                 <SquiggleMotif className="mb-3" />
-                <h2 className="font-serif text-3xl font-medium leading-snug text-forest sm:text-4xl">
+                <h2 className="font-serif text-2xl font-light leading-snug text-forest sm:text-3xl">
                   Seeking answers, building strength or investing in your future wellbeing — you
                   belong here.
                 </h2>
@@ -71,28 +71,19 @@ function WhoWeSupportPage() {
             </div>
           </div>
 
-          <div className="mt-20 grid gap-8 md:grid-cols-2">
+          <div className="mt-24 grid gap-x-14 gap-y-12 md:grid-cols-2">
             {LIFE_STAGES.map((stage, idx) => (
               <RevealOnScroll key={stage.id} delayMs={idx * 70}>
-                <div
-                  className={cn(
-                    "h-full rounded-[2.4rem] p-8 transition-transform duration-300 hover:-translate-y-1",
-                    idx % 3 === 0
-                      ? "bg-sage-mist"
-                      : idx % 3 === 1
-                        ? "bg-pistachio/70"
-                        : "bg-peach/75",
-                  )}
-                >
+                <div className="h-full border-t border-forest/12 pt-8">
                   <span
                     className={cn(
-                      "inline-block rounded-r-full px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-cream",
+                      "inline-block rounded-r-full px-4 py-1 text-xs font-medium uppercase tracking-[0.14em] text-cream",
                       idx % 2 === 1 ? "bg-terracotta" : "bg-botanical",
                     )}
                   >
                     Stage 0{idx + 1}
                   </span>
-                  <h3 className="mt-4 font-serif text-2xl font-medium text-forest sm:text-3xl">
+                  <h3 className="mt-4 font-serif text-2xl font-light text-forest sm:text-3xl">
                     {stage.title}
                   </h3>
                   <p className="mt-3 text-base leading-relaxed text-forest/80">
@@ -106,27 +97,27 @@ function WhoWeSupportPage() {
       </section>
 
       <div className="overflow-hidden bg-pistachio py-3.5 text-forest">
-        <div className="flex w-max animate-marquee whitespace-nowrap text-sm font-semibold uppercase tracking-[0.2em]">
+        <div className="flex w-max animate-marquee whitespace-nowrap text-sm font-medium uppercase tracking-[0.2em]">
           <span>{TICKER.repeat(4)}</span>
           <span>{TICKER.repeat(4)}</span>
         </div>
       </div>
 
       <section className="bg-cream-warm px-[1.4cm] py-16 text-center">
-        <h3 className="font-serif text-3xl font-medium text-forest sm:text-4xl">
+        <h3 className="font-serif text-2xl font-light text-forest sm:text-3xl">
           Ready to explore the support that fits your stage?
         </h3>
         <div className="mt-7 flex flex-wrap justify-center gap-4">
           <Link
             to="/programmes"
-            className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+            className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
           >
             Explore Our Programmes
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center rounded-full border border-forest/25 bg-cream px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-pistachio"
+            className="inline-flex items-center rounded-full border border-forest/25 bg-cream px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest transition-colors hover:bg-pistachio"
           >
             Start a Conversation
           </Link>
