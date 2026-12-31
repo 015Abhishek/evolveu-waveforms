@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AreasOfCareRouteImport } from './routes/areas-of-care'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as OurApproachRouteImport } from './routes/our-approach'
+import { Route as OurExpertsRouteImport } from './routes/our-experts'
+import { Route as ProgrammesRouteImport } from './routes/programmes'
+import { Route as WhoWeSupportRouteImport } from './routes/who-we-support'
+import { Route as WhyEvolveuRouteImport } from './routes/why-evolveu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AreasOfCareRoute = AreasOfCareRouteImport.update({
+  id: '/areas-of-care',
+  path: '/areas-of-care',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurApproachRoute = OurApproachRouteImport.update({
+  id: '/our-approach',
+  path: '/our-approach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurExpertsRoute = OurExpertsRouteImport.update({
+  id: '/our-experts',
+  path: '/our-experts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgrammesRoute = ProgrammesRouteImport.update({
+  id: '/programmes',
+  path: '/programmes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhoWeSupportRoute = WhoWeSupportRouteImport.update({
+  id: '/who-we-support',
+  path: '/who-we-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyEvolveuRoute = WhyEvolveuRouteImport.update({
+  id: '/why-evolveu',
+  path: '/why-evolveu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/areas-of-care': typeof AreasOfCareRoute
+  '/contact': typeof ContactRoute
+  '/our-approach': typeof OurApproachRoute
+  '/our-experts': typeof OurExpertsRoute
+  '/programmes': typeof ProgrammesRoute
+  '/who-we-support': typeof WhoWeSupportRoute
+  '/why-evolveu': typeof WhyEvolveuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/areas-of-care': typeof AreasOfCareRoute
+  '/contact': typeof ContactRoute
+  '/our-approach': typeof OurApproachRoute
+  '/our-experts': typeof OurExpertsRoute
+  '/programmes': typeof ProgrammesRoute
+  '/who-we-support': typeof WhoWeSupportRoute
+  '/why-evolveu': typeof WhyEvolveuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/areas-of-care': typeof AreasOfCareRoute
+  '/contact': typeof ContactRoute
+  '/our-approach': typeof OurApproachRoute
+  '/our-experts': typeof OurExpertsRoute
+  '/programmes': typeof ProgrammesRoute
+  '/who-we-support': typeof WhoWeSupportRoute
+  '/why-evolveu': typeof WhyEvolveuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/areas-of-care'
+    | '/contact'
+    | '/our-approach'
+    | '/our-experts'
+    | '/programmes'
+    | '/who-we-support'
+    | '/why-evolveu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/areas-of-care'
+    | '/contact'
+    | '/our-approach'
+    | '/our-experts'
+    | '/programmes'
+    | '/who-we-support'
+    | '/why-evolveu'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/areas-of-care'
+    | '/contact'
+    | '/our-approach'
+    | '/our-experts'
+    | '/programmes'
+    | '/who-we-support'
+    | '/why-evolveu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AreasOfCareRoute: typeof AreasOfCareRoute
+  ContactRoute: typeof ContactRoute
+  OurApproachRoute: typeof OurApproachRoute
+  OurExpertsRoute: typeof OurExpertsRoute
+  ProgrammesRoute: typeof ProgrammesRoute
+  WhoWeSupportRoute: typeof WhoWeSupportRoute
+  WhyEvolveuRoute: typeof WhyEvolveuRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/areas-of-care': {
+      id: '/areas-of-care'
+      path: '/areas-of-care'
+      fullPath: '/areas-of-care'
+      preLoaderRoute: typeof AreasOfCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-approach': {
+      id: '/our-approach'
+      path: '/our-approach'
+      fullPath: '/our-approach'
+      preLoaderRoute: typeof OurApproachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-experts': {
+      id: '/our-experts'
+      path: '/our-experts'
+      fullPath: '/our-experts'
+      preLoaderRoute: typeof OurExpertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/programmes': {
+      id: '/programmes'
+      path: '/programmes'
+      fullPath: '/programmes'
+      preLoaderRoute: typeof ProgrammesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/who-we-support': {
+      id: '/who-we-support'
+      path: '/who-we-support'
+      fullPath: '/who-we-support'
+      preLoaderRoute: typeof WhoWeSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-evolveu': {
+      id: '/why-evolveu'
+      path: '/why-evolveu'
+      fullPath: '/why-evolveu'
+      preLoaderRoute: typeof WhyEvolveuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AreasOfCareRoute: AreasOfCareRoute,
+  ContactRoute: ContactRoute,
+  OurApproachRoute: OurApproachRoute,
+  OurExpertsRoute: OurExpertsRoute,
+  ProgrammesRoute: ProgrammesRoute,
+  WhoWeSupportRoute: WhoWeSupportRoute,
+  WhyEvolveuRoute: WhyEvolveuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
