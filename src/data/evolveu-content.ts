@@ -94,7 +94,7 @@ export const PILLARS: PillarItem[] = [
       "Preventive screenings",
       "Life-stage medical care",
     ],
-    image: "/images/pillar-medical.jpg?v=2",
+    image: "/images/pillar-medical.jpg?v=3",
     imageAlt: "Warm female doctor consulting attentively with a woman patient",
   },
   {
@@ -149,7 +149,7 @@ export const LIFE_STAGES: LifeStage[] = [
     title: "Hormonal & metabolic health",
     description:
       "Clarity and connected care for PCOS, thyroid concerns, insulin resistance, fatigue and weight changes.",
-    image: "/images/pillar-medical.jpg?v=2",
+    image: "/images/pillar-medical.jpg?v=3",
     imageAlt: "Warm female doctor consulting attentively with a woman patient",
   },
   {
@@ -337,7 +337,7 @@ export const FOUNDERS: FounderProfile[] = [
     role: "Co-Founder, EVOLVEU",
     experienceSummary: "19 years in clinical nutrition & wellness",
     bio: "With 19 years of clinical experience, Shweta supports individuals with PCOS, hormonal imbalances, insulin resistance, diabetes, liver disorders, complex gut conditions, food intolerances, histamine concerns and cancer nutrition — working with CEOs, doctors, educators and professionals.",
-    image: "/images/founder-shweta.jpg?v=2",
+    image: "/images/founder-shweta.png",
     imageAlt: "Portrait of Dt. Shweta Nagar, Co-Founder of EVOLVEU",
   },
   {
@@ -345,7 +345,7 @@ export const FOUNDERS: FounderProfile[] = [
     role: "Co-Founder, EVOLVEU",
     experienceSummary: "Six years in clinical nutrition & health transformation",
     bio: "With six years of experience working with celebrities, politicians, entrepreneurs, CEOs and professionals, Heena specialises in metabolic health, insulin resistance, inflammation-focused nutrition, hormonal health and gut health — pairing clinical depth with genuine human connection.",
-    image: "/images/founder-heena.jpg?v=2",
+    image: "/images/founder-heena.png",
     imageAlt: "Portrait of Heena Dadlani, Co-Founder of EVOLVEU",
   },
 ];

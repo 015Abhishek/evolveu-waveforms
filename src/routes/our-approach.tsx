@@ -1,11 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
-import { ScallopTransition, SquiggleMotif } from "@/components/organic/EditorialAccents";
-import { RevealOnScroll } from "@/components/organic/OrganicShapes";
+import { ApproachWindingRoad } from "@/components/organic/ApproachWindingRoad";
+import { ScallopTransition } from "@/components/organic/EditorialAccents";
 import { PageHeroWave } from "@/components/organic/PageHeroWave";
-import { APPROACH_STEPS } from "@/data/evolveu-content";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/our-approach")({
   head: () => ({
@@ -45,56 +43,31 @@ function OurApproachPage() {
       </div>
 
       <section className="relative overflow-hidden bg-cream py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-[1.4cm]">
-          <SquiggleMotif className="mx-auto mb-12" />
-          <div className="divide-y divide-forest/10 border-b border-t border-forest/10">
-            {APPROACH_STEPS.map((step, idx) => (
-              <RevealOnScroll key={step.number} delayMs={idx * 70}>
-                <div className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:gap-10 sm:py-12">
-                  <div
-                    className={cn(
-                      "flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-cream sm:h-20 sm:w-20",
-                      idx % 2 === 1 ? "bg-terracotta" : "bg-botanical",
-                    )}
-                  >
-                    <span className="font-serif text-2xl font-light sm:text-3xl">{step.number}</span>
-                  </div>
-
-                  <div>
-                    <h2 className="font-serif text-3xl font-light text-forest">{step.title}</h2>
-                    <p className="mt-2.5 text-base leading-relaxed text-forest/80 sm:text-lg">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </div>
+        <ApproachWindingRoad />
       </section>
 
       <ScallopTransition topFillClassName="fill-cream" bottomBgClassName="bg-sage-mist" />
 
       <section className="bg-sage-mist px-[1.4cm] py-16 text-center">
-        <h2 className="font-serif text-2xl font-light text-forest sm:text-3xl">
+        <h2 className="font-serif text-2xl font-normal text-forest sm:text-3xl">
           Ready to begin with a conversation?
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-base text-forest/80">
+        <p className="mx-auto mt-3 max-w-xl text-base text-slate">
           Our focus is on sustainable improvements rather than temporary results.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-4">
           <Link
             to="/programmes"
-            className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all hover:bg-forest"
+            className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-dark-teal px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-white transition-all hover:bg-forest"
           >
             View Our Programmes
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center rounded-full border border-forest/25 bg-cream px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest transition-colors hover:bg-pistachio"
+            className="inline-flex items-center rounded-full border border-forest/25 bg-cream px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest transition-colors hover:bg-peach"
           >
-            Start Your EVOLVEU Journey
+            Book An Appointment
           </Link>
         </div>
       </section>

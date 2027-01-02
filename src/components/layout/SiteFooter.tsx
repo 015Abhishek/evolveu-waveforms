@@ -5,13 +5,13 @@ const CURRENT_YEAR = 2026;
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-sage text-forest">
+    <footer className="relative overflow-hidden bg-forest text-cream">
       <div className="mx-auto w-full max-w-[1600px] px-[1.4cm] pb-10 pt-16">
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
           {/* 3-Column Directory (Nutri-style) */}
           <div className="grid flex-1 grid-cols-2 gap-10 sm:grid-cols-3 lg:max-w-3xl">
             <div>
-              <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-botanical">
+              <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-pistachio">
                 Explore
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -19,7 +19,7 @@ export function SiteFooter() {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="text-xs font-medium uppercase tracking-[0.12em] text-forest/85 transition-colors hover:text-botanical"
+                      className="text-xs font-medium uppercase tracking-[0.12em] text-cream/85 transition-colors hover:text-pistachio-leaf"
                     >
                       {item.label}
                     </Link>
@@ -29,7 +29,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-botanical">
+              <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-pistachio">
                 Care &amp; Pathways
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -37,7 +37,7 @@ export function SiteFooter() {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="text-xs font-medium uppercase tracking-[0.12em] text-forest/85 transition-colors hover:text-botanical"
+                      className="text-xs font-medium uppercase tracking-[0.12em] text-cream/85 transition-colors hover:text-pistachio-leaf"
                     >
                       {item.label}
                     </Link>
@@ -46,7 +46,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     to="/our-approach"
-                    className="text-xs font-medium uppercase tracking-[0.12em] text-forest/85 transition-colors hover:text-botanical"
+                    className="text-xs font-medium uppercase tracking-[0.12em] text-cream/85 transition-colors hover:text-pistachio-leaf"
                   >
                     Our Approach
                   </Link>
@@ -55,17 +55,17 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-botanical">
+              <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-pistachio">
                 Start Here
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-forest/80">
+              <p className="mt-4 text-sm leading-relaxed text-cream/80">
                 Put your health back on the priority list. Begin with a conversation.
               </p>
               <Link
                 to="/contact"
-                className="mt-5 inline-flex items-center rounded-full bg-botanical px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-cream transition-all duration-300 hover:bg-forest"
+                className="mt-5 inline-flex items-center rounded-full bg-dark-teal px-6 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-botanical"
               >
-                Start Your Journey
+                Book An Appointment
               </Link>
             </div>
           </div>
@@ -82,13 +82,13 @@ export function SiteFooter() {
                 className="h-10 w-auto object-contain sm:h-12"
               />
             </Link>
-            <p className="mt-4 max-w-xs font-serif text-lg italic leading-snug text-forest/90 lg:text-right">
+            <p className="mt-4 max-w-xs font-serif text-lg italic leading-snug text-cream/90 lg:text-right">
               {BRAND_TAGLINE}
             </p>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-forest/15 pt-6 text-[11px] font-medium uppercase tracking-[0.14em] text-forest/70 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-cream/15 pt-6 text-[11px] font-medium uppercase tracking-[0.14em] text-cream/70 sm:flex-row sm:items-center">
           <p>&copy; {CURRENT_YEAR} EVOLVEU — Women&apos;s Health, Wellness &amp; Longevity</p>
           <p>Every Stage, Every Woman.</p>
         </div>

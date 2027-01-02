@@ -1,18 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import {
   HomeApproachAndProgrammesSection,
   HomeFoundersAndConnectSection,
 } from "@/components/home/HomeSections";
 import { PageShell } from "@/components/layout/PageShell";
-import {
-  ScallopTransition,
-  SixPetalFlower,
-  SquiggleMotif,
-  StarburstGraphic,
-  WaveRule,
-} from "@/components/organic/EditorialAccents";
+import { ScallopTransition, WaveRule } from "@/components/organic/EditorialAccents";
 import { RevealOnScroll, WaveTransition } from "@/components/organic/OrganicShapes";
 import { CLIENT_REVIEWS, PILLARS } from "@/data/evolveu-content";
 
@@ -32,6 +26,14 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const [reviewIdx, setReviewIdx] = useState(0);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    video.defaultPlaybackRate = 0.72;
+    video.playbackRate = 0.72;
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -49,75 +51,74 @@ function HomePage() {
 
   return (
     <PageShell>
-      {/* BAND 1 & 2: 95VH TEAL HERO + THIN-BORDERED LARGER OVAL PHOTO */}
-      <section className="relative overflow-hidden bg-pistachio text-forest">
-        <div className="relative flex min-h-[95vh] flex-col items-center justify-end bg-botanical pt-28 text-cream sm:pt-32">
-          <StarburstGraphic className="pointer-events-none absolute left-[1.4cm] top-24 hidden h-20 w-20 animate-float-gentle text-terracotta/90 lg:block" />
-          <SquiggleMotif className="pointer-events-none absolute right-[1.4cm] top-28 hidden text-pistachio lg:block" />
+      {/* BAND 1 & 2: STICKY HERO VIDEO + CURTAIN-LIFT WAVE & EDITORIAL INTRO */}
+      <section className="relative overflow-x-clip bg-sage text-forest">
+        {/* Sticky Video Backdrop (stays pinned while text & wave lift upward) */}
+        <div className="sticky top-0 z-0 h-[98vh] w-full overflow-hidden bg-forest sm:h-[103vh]">
+          <video
+            ref={heroVideoRef}
+            src="/videos/hero-video.mp4?v=5"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onLoadedMetadata={(e) => {
+              e.currentTarget.defaultPlaybackRate = 0.72;
+              e.currentTarget.playbackRate = 0.72;
+            }}
+            className="h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-forest/35 via-forest/10 to-forest/45"
+          />
+        </div>
 
-          {/* Giant Centered Display Headline (in front of oval image) */}
-          <div className="relative z-30 mx-auto w-full max-w-[1600px] px-[1.4cm] text-center">
-            <h1 className="font-serif text-5xl font-medium uppercase leading-[0.92] tracking-tight text-cream sm:text-7xl md:text-8xl lg:text-[6.75rem]">
+        {/* Scrolling Hero Text + Wave Overlay (lifts upward over the pinned video) */}
+        <div className="relative -mt-[98vh] flex min-h-[98vh] flex-col items-center justify-end pb-32 pt-28 text-cream sm:-mt-[103vh] sm:min-h-[103vh] sm:pb-48 sm:pt-32">
+          {/* Centered Display Headline blended into the Hero Video */}
+          <div className="relative z-10 mx-auto w-full max-w-[1600px] px-[1.4cm] text-center mix-blend-screen">
+            <h1 className="font-serif text-5xl font-medium uppercase leading-[0.92] tracking-tight text-cream/60 sm:text-7xl md:text-8xl lg:text-[6.75rem]">
               FREE TO BE HER.
             </h1>
           </div>
 
-          {/* Larger True Oval (50% Ellipse) Photo Overlapping Headline & Pistachio Band */}
-          <div className="relative z-20 mx-auto -mb-[200px] -mt-7 w-[375px] px-4 sm:-mb-[275px] sm:-mt-10 sm:w-[520px] lg:-mb-[295px] lg:w-[565px]">
-            <StarburstGraphic className="pointer-events-none absolute -left-14 bottom-32 h-24 w-24 animate-float-gentle text-pistachio sm:-left-20 sm:h-28 sm:w-28" />
-            <div className="overflow-hidden rounded-[50%] border border-peach/80 bg-cream shadow-[0_24px_60px_-15px_rgba(26,91,99,0.35)]">
-              <img
-                src="/images/hero-woman.jpg?v=2"
-                alt="Woman preparing fresh vegetables in a bright kitchen"
-                className="aspect-[3/4.5] w-full object-cover object-top"
-              />
-            </div>
-          </div>
+          <WaveTransition
+            variant="sweep"
+            fillClassName="fill-sage"
+            accentFillClassName="fill-sage-mist/50"
+            className="!absolute inset-x-0 -bottom-px z-10"
+          />
         </div>
 
-        {/* Band 2 receives the bottom half of the oval photo */}
-        <div className="relative bg-pistachio pb-0 pt-[235px] text-forest sm:pt-[315px] lg:pt-[340px]">
-          {/* Decorative Terracotta Wavy Ribbon & Teal Starburst on the right */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-[1.4cm] top-10 hidden items-center md:flex"
-          >
-            <svg viewBox="0 0 180 60" fill="none" className="h-14 w-36 text-terracotta/85">
-              <path
-                d="M6,30 C28,6 50,54 72,30 C94,6 116,54 138,30 C152,14 164,22 174,30"
-                stroke="currentColor"
-                strokeWidth="12"
-                strokeLinecap="round"
-              />
-            </svg>
-            <StarburstGraphic className="-ml-6 h-24 w-24 text-botanical" />
-          </div>
+        {/* Band 2 */}
+        <div className="relative z-10 bg-sage pb-0 pt-10 text-forest sm:pt-14">
 
           <div className="relative z-10 mx-auto w-full max-w-[1600px] px-[1.4cm] text-center">
-            <h2 className="mx-auto max-w-3xl font-serif text-3xl font-normal leading-[1.15] text-forest sm:text-4xl lg:text-[2.75rem]">
+            <p className="font-hand text-3xl text-terracotta sm:text-4xl">
+              Every Stage, Every Woman
+            </p>
+            <h2 className="mx-auto mt-1 max-w-3xl font-serif text-3xl font-normal leading-[1.15] text-forest sm:text-4xl lg:text-[2.75rem]">
               Strong in body. At ease in mind. In charge of her health.
             </h2>
+            <WaveRule className="mx-auto mt-4" />
 
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-forest/80 sm:text-sm">
-              From Menarche to Menopause &bull; Mind, Body and Beyond &bull; Every Stage, Every Woman
-            </p>
-
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-forest/85 sm:text-lg">
-              Nutrition, physical wellness, medical care and emotional wellbeing — connected around
-              you so your health supports the life you want to live.
+            <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-slate sm:text-lg">
+              Connected care built around your body, rhythm and everyday life.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-terracotta px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-cream shadow-sm transition-all duration-300 hover:bg-forest hover:shadow-md"
+                className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-dark-teal px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-sm transition-all duration-300 hover:bg-forest hover:shadow-md"
               >
-                Start Your EVOLVEU Journey
+                Book An Appointment
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/programmes"
-                className="inline-flex items-center rounded-full border border-forest/25 bg-cream/85 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-peach"
+                className="inline-flex items-center rounded-full border border-forest/25 bg-cream px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-peach"
               >
                 Explore Programmes
               </Link>
@@ -129,8 +130,20 @@ function HomePage() {
                 aria-label="Scroll to Connected Approach"
                 className="inline-flex flex-col items-center text-terracotta transition-transform hover:translate-y-1"
               >
-                <span className="h-10 w-[1.5px] bg-terracotta" />
-                <ArrowDown className="-mt-1 h-4 w-4" />
+                <svg
+                  viewBox="0 0 24 48"
+                  fill="none"
+                  aria-hidden="true"
+                  className="h-12 w-6"
+                >
+                  <path
+                    d="M12 2V44M5 37L12 44L19 37"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </a>
             </div>
           </div>
@@ -148,14 +161,15 @@ function HomePage() {
       <section id="connected-approach" className="relative bg-cream py-20 sm:py-28">
         <div className="mx-auto grid w-full max-w-[1600px] items-center gap-12 px-[1.4cm] lg:grid-cols-2 lg:gap-16">
           <RevealOnScroll>
-            <div className="space-y-6">
+            <div className="space-y-5">
+              <p className="font-hand text-3xl text-terracotta sm:text-4xl">Our Story</p>
               <h2 className="font-serif text-3xl font-normal leading-[1.14] text-forest sm:text-4xl lg:text-[2.65rem]">
                 Your health is connected. Your care should be, too.
               </h2>
 
               <WaveRule />
 
-              <p className="text-base leading-relaxed text-forest/80 sm:text-lg">
+              <p className="text-base leading-relaxed text-slate sm:text-lg">
                 Hormones, nutrition, movement, sleep and stress are all part of your health story.
                 Instead of treating one symptom at a time, EVOLVEU connects the right care around
                 the woman behind the symptoms.
@@ -164,7 +178,7 @@ function HomePage() {
               <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-botanical px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:bg-forest hover:shadow-md"
+                  className="inline-flex items-center gap-2 rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-dark-teal px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-forest hover:shadow-md"
                 >
                   About EVOLVEU
                   <ArrowRight className="h-4 w-4" />
@@ -181,8 +195,8 @@ function HomePage() {
               />
               <div className="relative overflow-hidden rounded-[2.5rem] bg-sage-mist">
                 <img
-                  src="/images/pillar-medical.jpg?v=2"
-                  alt="Two women having a warm, relaxed wellness conversation over drinks"
+                  src="/images/pillar-medical.jpg?v=3"
+                  alt="Female doctor consulting attentively with a woman patient in a bright room"
                   className="aspect-[4/3.6] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />
               </div>
@@ -191,51 +205,80 @@ function HomePage() {
         </div>
       </section>
 
-      {/* BAND 4: FOUR PILLARS BAND + INVERTED SCALLOP EDGE */}
-      <section className="relative bg-sage pt-20 text-forest sm:pt-28">
-        <div className="mx-auto w-full max-w-[1600px] px-[1.4cm] pb-20">
+      {/* BAND 4: FOUR PILLARS STICKY STACKING ROWS (RUA STUDIO STYLE) */}
+      <section className="relative bg-sage pt-16 text-forest sm:pt-24">
+        <div className="mx-auto w-full max-w-[1600px] px-[1.4cm]">
           <RevealOnScroll>
-            <div className="mx-auto max-w-3xl text-center">
-              <SquiggleMotif className="mx-auto mb-3" />
-              <h2 className="font-serif text-3xl font-normal text-forest sm:text-4xl">
+            <div className="max-w-2xl">
+              <p className="font-hand text-3xl text-terracotta sm:text-4xl">
+                Your Wellness Journey
+              </p>
+              <h2 className="mt-1 font-serif text-3xl font-normal text-forest sm:text-4xl">
                 Four pillars. One connected approach.
               </h2>
+              <WaveRule className="mt-4" />
             </div>
           </RevealOnScroll>
 
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {PILLARS.map((pillar, idx) => (
-              <RevealOnScroll key={pillar.id} delayMs={idx * 80}>
-                <div className="flex h-full flex-col items-center text-center">
-                  <SixPetalFlower className="h-14 w-14" />
-                  <div className="mt-4 w-full overflow-hidden rounded-[2rem] bg-cream">
-                    <img
-                      src={pillar.image}
-                      alt={pillar.imageAlt}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
-                    />
+          <div className="mt-10 pb-14 sm:mt-12 sm:pb-20">
+            {PILLARS.map((pillar, idx) => {
+              const stickyTop = 84 + idx * 64;
+              const isTeal = idx % 2 === 0;
+              return (
+                <div
+                  key={pillar.id}
+                  style={{ top: `${stickyTop}px`, zIndex: 10 + idx }}
+                  className="border-t border-forest/15 bg-sage py-5 md:sticky md:py-4"
+                >
+                  <div className="grid items-stretch gap-5 md:grid-cols-[52px_1fr_0.95fr] md:gap-8">
+                    {/* Col 1: Alternating Brand Number Badge */}
+                    <div className="pt-1">
+                      <span
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-semibold tracking-wider text-cream shadow-sm ring-4 ring-cream/55 ${isTeal ? "bg-botanical" : "bg-terracotta"
+                          }`}
+                      >
+                        {pillar.number}
+                      </span>
+                    </div>
+
+                    {/* Col 2: Title (stays visible when stacked) + Editorial Details */}
+                    <div className="flex flex-col justify-start">
+                      <h3 className="font-serif text-2xl font-normal leading-tight text-forest sm:text-3xl lg:text-[2.1rem]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1.5 font-hand text-xl text-terracotta sm:text-[1.45rem]">
+                        {pillar.tagline}
+                      </p>
+                      <p className="mt-2 max-w-md text-sm leading-relaxed text-slate sm:text-[0.95rem]">
+                        {pillar.shortDescription}
+                      </p>
+                    </div>
+
+                    {/* Col 3: Image Card with Bottom Overlay CTA */}
+                    <Link
+                      to="/areas-of-care"
+                      hash={pillar.id}
+                      className="group relative block overflow-hidden rounded-2xl bg-sage-mist shadow-sm ring-1 ring-forest/10"
+                    >
+                      <img
+                        src={pillar.image}
+                        alt={pillar.imageAlt}
+                        className="aspect-[16/9] h-full max-h-[250px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] lg:max-h-[270px]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-forest/65 via-forest/10 to-transparent"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-end px-4 py-3.5">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-terracotta text-cream shadow-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      </div>
+                    </Link>
                   </div>
-                  <h3 className="mt-5 font-serif text-xl font-normal text-forest">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-1 font-hand text-xl text-forest/80">{pillar.tagline}</p>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-forest/80">
-                    {pillar.shortDescription}
-                  </p>
-                  <Link
-                    to="/areas-of-care"
-                    hash={pillar.id}
-                    className={
-                      idx % 2 === 1
-                        ? "mt-6 inline-flex items-center rounded-tl-2xl rounded-br-2xl rounded-tr-md rounded-bl-md bg-terracotta px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-all hover:bg-forest"
-                        : "mt-6 inline-flex items-center rounded-tl-2xl rounded-br-2xl rounded-tr-md rounded-bl-md bg-botanical px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-cream transition-all hover:bg-forest"
-                    }
-                  >
-                    Explore
-                  </Link>
                 </div>
-              </RevealOnScroll>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -287,9 +330,8 @@ function HomePage() {
                 <div
                   key={review.id}
                   aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 grid items-center gap-10 transition-opacity duration-700 ease-in-out lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 ${
-                    isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
-                  }`}
+                  className={`col-start-1 row-start-1 grid items-center gap-10 transition-opacity duration-700 ease-in-out lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 ${isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+                    }`}
                 >
                   <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-[2.2rem] sm:max-w-[360px] lg:ml-auto lg:mr-4 lg:max-w-[380px]">
                     <img
@@ -300,13 +342,13 @@ function HomePage() {
                   </div>
 
                   <div className="space-y-5">
-                    <span className="inline-block rounded-r-full bg-terracotta px-6 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream">
+                    <span className="inline-block rounded-r-full bg-terracotta px-6 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white">
                       {review.name}
                     </span>
-                    <p className="text-lg leading-relaxed text-forest/85 sm:text-xl">
+                    <p className="text-lg leading-relaxed text-slate sm:text-xl">
                       &ldquo;{review.quote}&rdquo;
                     </p>
-                    <p className="font-hand text-3xl text-botanical">
+                    <p className="font-hand text-3xl text-terracotta">
                       {review.programme}
                     </p>
                   </div>
@@ -315,8 +357,8 @@ function HomePage() {
             })}
           </div>
 
-          {/* Oversized Overlapping Display Title */}
-          <div className="pointer-events-none relative z-20 -mt-6 select-none sm:-mt-10">
+          {/* Oversized Display Title below the image */}
+          <div className="pointer-events-none relative z-20 mt-1 select-none sm:mt-2">
             <p className="font-serif text-6xl font-medium leading-none tracking-tight text-botanical sm:text-8xl lg:text-[7.5rem]">
               Client Reviews
             </p>

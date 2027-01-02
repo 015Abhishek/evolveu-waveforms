@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { NAV_ITEMS } from "@/data/evolveu-content";
 import { cn } from "@/lib/utils";
 
@@ -29,44 +29,27 @@ const HEADER_NAV_ITEMS: HeaderNavItem[] = [
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const lastScrollY = useRef(0);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    lastScrollY.current = window.scrollY;
     const onScroll = () => {
-      const currentY = window.scrollY;
-      setScrolled(currentY > 40);
-
-      if (mobileOpen || currentY <= 80) {
-        setHidden(false);
-        lastScrollY.current = currentY;
-        return;
-      }
-
-      const delta = currentY - lastScrollY.current;
-      if (Math.abs(delta) > 8) {
-        setHidden(delta > 0);
-        lastScrollY.current = currentY;
-      }
+      setScrolled(window.scrollY > 40);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [mobileOpen]);
+  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
-    setHidden(false);
   }, [pathname]);
 
   return (
     <header
       className={cn(
-        "pointer-events-none fixed inset-x-0 top-0 z-50 px-[1.4cm] pt-4 transition-transform duration-300 ease-out sm:pt-5",
-        hidden ? "-translate-y-full" : "translate-y-0",
+        "pointer-events-none fixed inset-x-0 top-0 z-50 px-[1.4cm] transition-all duration-500 ease-out",
+        scrolled ? "pt-3 sm:pt-4" : "pt-5 sm:pt-6",
       )}
     >
       <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4">
@@ -88,14 +71,14 @@ export function SiteHeader() {
           />
         </Link>
 
-        {/* 2. Center Nav: Transparent over Hero -> Floating Pill on Scroll (Nixtio-style) */}
+        {/* 2. Center Nav: Separated at Top -> Zooms into Floating Pill Bar on Scroll (Nixtio-style) */}
         <nav
           aria-label="Primary navigation"
           className={cn(
-            "pointer-events-auto hidden items-center gap-1 rounded-full transition-all duration-500 lg:flex",
+            "pointer-events-auto hidden items-center rounded-full transition-all duration-500 ease-out lg:flex",
             scrolled
-              ? "bg-cream/96 px-3 py-1.5 shadow-[0_12px_32px_-10px_rgba(26,91,99,0.28)] ring-1 ring-forest/10 backdrop-blur-md"
-              : "bg-transparent px-1 py-1.5",
+              ? "scale-[0.97] gap-1 bg-cream/96 px-3 py-1.5 shadow-[0_12px_32px_-10px_rgba(26,91,99,0.28)] ring-1 ring-forest/10 backdrop-blur-md"
+              : "scale-100 gap-7 bg-transparent px-2 py-1.5 xl:gap-10",
           )}
         >
           {HEADER_NAV_ITEMS.map((item) => {
@@ -104,14 +87,20 @@ export function SiteHeader() {
               item.to === "/" ? pathname === "/" : pathname.startsWith(item.to) || isChildActive;
 
             const linkClasses = cn(
-              "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-300",
+              "inline-flex items-center gap-1.5 rounded-full text-sm font-medium tracking-wide transition-all duration-500 ease-out",
               scrolled
-                ? isActive
-                  ? "bg-peach/85 text-forest"
-                  : "text-forest/85 hover:bg-sage-mist/80 hover:text-forest"
-                : isActive
-                  ? "bg-cream/20 text-cream"
-                  : "text-cream/90 hover:bg-cream/15 hover:text-cream",
+                ? cn(
+                    "px-4 py-2",
+                    isActive
+                      ? "bg-peach/85 text-forest"
+                      : "text-forest/85 hover:bg-sage-mist/80 hover:text-forest",
+                  )
+                : cn(
+                    "px-2 py-2",
+                    isActive
+                      ? "text-cream underline decoration-cream/60 underline-offset-8"
+                      : "text-cream/90 hover:text-cream",
+                  ),
             );
 
             if (item.children) {
@@ -158,11 +147,11 @@ export function SiteHeader() {
             className={cn(
               "hidden rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] transition-all duration-500 sm:inline-flex",
               scrolled
-                ? "bg-terracotta text-cream shadow-[0_12px_32px_-10px_rgba(26,91,99,0.3)] hover:bg-forest"
-                : "bg-cream text-forest shadow-sm hover:bg-pistachio",
+                ? "bg-dark-teal text-white shadow-[0_12px_32px_-10px_rgba(36,75,72,0.28)] hover:bg-forest"
+                : "bg-cream text-forest shadow-sm hover:bg-sage",
             )}
           >
-            Start Your Journey
+            Book An Appointment
           </Link>
 
           <button
@@ -201,9 +190,9 @@ export function SiteHeader() {
             })}
             <Link
               to="/contact"
-              className="mt-3 inline-flex items-center justify-center rounded-full bg-terracotta px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-cream transition-colors hover:bg-forest"
+              className="mt-3 inline-flex items-center justify-center rounded-full bg-dark-teal px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-forest"
             >
-              Start Your EVOLVEU Journey
+              Book An Appointment
             </Link>
           </nav>
         </div>

@@ -31,7 +31,7 @@ export function PageHeroWave({
         </p>
 
         {handwrittenNote && (
-          <p className="mt-4 font-hand text-2xl text-pistachio">{handwrittenNote}</p>
+          <p className="mt-4 font-hand text-3xl text-pistachio sm:text-4xl">{handwrittenNote}</p>
         )}
       </div>
 

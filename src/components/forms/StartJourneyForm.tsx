@@ -9,10 +9,10 @@ interface StartJourneyFormProps {
 }
 
 interface FormErrors {
-  name?: string;
-  email?: string;
-  phone?: string;
-  message?: string;
+  name?: string | undefined;
+  email?: string | undefined;
+  phone?: string | undefined;
+  message?: string | undefined;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -270,7 +270,7 @@ export function StartJourneyForm({ introText, compact = false }: StartJourneyFor
       <div className="pt-1">
         <button
           type="submit"
-          className="w-full rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-terracotta px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream transition-all duration-300 hover:bg-forest"
+          className="w-full rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md bg-dark-teal px-8 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-forest"
         >
           Submit
         </button>
